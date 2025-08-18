@@ -1,4 +1,4 @@
-export { capitalize, reverseString, Calculator, caesarCipher };
+export { capitalize, reverseString, Calculator, caesarCipher, analyzeArray };
 
 function capitalize(string){
     let stringArray = string.split("");
@@ -60,3 +60,23 @@ function shiftChars(char, num){
     return alphabetString.charAt(newCharIndex);
 }
 
+function analyzeArray(array){
+    let sum = 0;
+    let minNum = array[0];
+    let maxNum = array[0];
+    for(let i = 0; i < array.length; i++){
+        sum += array[i];
+        if(minNum > array[i]){
+            minNum = array[i];
+        }
+        if(maxNum < array[i]){
+            maxNum = array[i];
+        }
+    }
+    return {
+        average:  sum / array.length,
+        min: minNum,
+        max: maxNum,
+        length: array.length
+    }
+}

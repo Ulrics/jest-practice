@@ -1,4 +1,4 @@
-import { capitalize, reverseString, Calculator, caesarCipher } from "./index.js";
+import { capitalize, reverseString, Calculator, caesarCipher, analyzeArray } from "./index.js";
 
 test("Capitalize first letter of word", () =>{
     expect(capitalize("cucumber")).toBe("Cucumber"); 
@@ -74,3 +74,17 @@ test("Ceasar Cipher over shift", () => {
     expect(caesarCipher('Welcome, Come on in!', 108)).toBe("Aipgsqi, Gsqi sr mr!");
 })
 
+test("analyze array", () => {
+    const arrayAnalyzed = analyzeArray([11, 3, 5, -1, 83, 25])
+    expect(arrayAnalyzed).toEqual({average: 21, min: -1, max: 83, length: 6});
+})
+
+test("analyze array 2", () => {
+    const arrayAnalyzed = analyzeArray([1987, 13])
+    expect(arrayAnalyzed).toEqual({average: 1000, min: 13, max: 1987, length: 2});
+})
+
+test("analyze array one num", () => {
+    const arrayAnalyzed = analyzeArray([1])
+    expect(arrayAnalyzed).toEqual({average: 1, min: 1, max: 1, length: 1});
+})
